@@ -1,0 +1,7 @@
+Flask
+pymongo
+flask_cors  # need when gets cors erros
+
+
+#bunu javadaki dependencies gibi düşün
+#dockerfileda bunları tekrar indirmeyi söylemeliyiz çünkü pcmizde olsa bile docker containerda bunları henüz kurmadın
