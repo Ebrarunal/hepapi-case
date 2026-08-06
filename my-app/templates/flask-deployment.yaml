@@ -5,11 +5,11 @@ metadata:
   labels:
     app: {{ .Release.Name }}-flask
 spec:
-  replicas: {{ .Values.replicaCount | default 1 }}
-  selector:
+  replicas: {{ .Values.replicaCount | default 1 }} #Eğer replicaCount tanımlanmamışsa veya boşsa, varsayılan olarak 1 kullan.
+  selector: #Selector, Deployment'ın hangi Pod'ları yöneteceğini label üzerinden belirler.
     matchLabels:
-      app: {{ .Release.Name }}-flask
-  template:
+      app: {{ .Release.Name }}-flask #app: todo-api-flask label'ına sahip Pod'ları ben yöneteceğim. der 
+  template: # yeni Pod'lar oluşturulurken kullanılacak şablon
     metadata:
       labels:
         app: {{ .Release.Name }}-flask
@@ -48,22 +48,22 @@ spec:
         - name: MONGO_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: flask-db-secret
+              name: {{ .Release.Name }}-secret
               key: MONGO_PASSWORD
 
         # 2. HEALTH CHECKS (Liveness & Readiness Probes)
         # Pod canlı mı/çalışıyor mu? (Değilse restart et)
         livenessProbe:
           httpGet:
-            path: /healthz
-            port: 5000
-          initialDelaySeconds: 10
-          periodSeconds: 10
+            path: /healthz      # Sağlık kontrolü için istek atılan endpoint
+            port: 5000          # Flask uygulamasının dinlediği port
+          initialDelaySeconds: 10   # Pod başladıktan sonra ilk kontrol için 10 saniye bekle
+          periodSeconds: 10         # Daha sonra her 10 saniyede bir sağlık kontrolü yap
         
-        # Pod trafiğe ve veritabanı bağlantısına hazır mı? (Hazır değilse istek yönlendirme)
+        # Uygulamanın istek almaya hazır olup olmadığını kontrol eder. Hazır değilse Pod çalışmaya devam eder ancak Service bu Pod'a trafik göndermez.
         readinessProbe:
           httpGet:
-            path: /readiness
-            port: 5000
-          initialDelaySeconds: 15
-          periodSeconds: 10
+            path: /readiness # Hazırlık durumunu kontrol eden endpoint
+            port: 5000 # Flask uygulamasının dinlediği port
+          initialDelaySeconds: 15 # İlk hazırlık kontrolünü yapmak için 15 saniye bekle
+          periodSeconds: 10 # Hazırlık durumunu her 10 saniyede bir kontrol et

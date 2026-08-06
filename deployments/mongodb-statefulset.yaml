@@ -29,3 +29,6 @@ spec:
         resources:
           requests:
             storage: 2Gi
+
+
+#Deployment'tan farklı olarak Pod'lara sabit isim, sabit ağ kimliği ve her Pod için ayrı kalıcı depolama sağlar.

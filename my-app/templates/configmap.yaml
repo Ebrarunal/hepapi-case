@@ -1,9 +1,19 @@
-apiVersion: v1
+apiVersion: v1 #Bu Kubernetes'in hangi API sürümünü kullanacağını belirtir.Helmin sürümü değil.
 kind: ConfigMap
 metadata:
-  name: {{ .Release.Name }}-config
+  name: {{ .Release.Name }}-config #helm install todo-api komutu kullanılarak release adı todo-api olmuş oldu 
 data:
   MONGO_HOST: {{ .Values.config.mongoHost | quote }}
   MONGO_PORT: {{ .Values.config.mongoPort | quote }}
   MONGO_USER: {{ .Values.config.username | quote }}
   DB_NAME: {{ .Values.config.dbName | quote }}
+
+  #quote fonksiyonu, değerleri çift tırnak içine alır. Bu, değerlerin YAML dosyasında doğru şekilde işlenmesini sağlar. Özellikle boşluk veya özel karakterler içeren değerler için önemlidir.
+
+
+  #values.yaml yalnızca Helm'in kullandığı bir yapılandırma dosyasıdır. 
+  #Pod'lar values.yaml dosyasını doğrudan okuyamaz. 
+  #Bu nedenle Helm, values.yaml içindeki değerlerle bir ConfigMap oluşturur. 
+  #Deployment da bu ConfigMap'i kullanarak ortam değişkenlerini Pod'a aktarır. 
+  #Böylece yapılandırma bilgileri uygulama tanımından ayrılmış olur.
+  #deployment fileda bunları doğrudan values.yaml'dan da alabilirdim ve uygulama çalışırdı. Ancak ConfigMap kullanarak yapılandırma bilgilerini Deployment'tan ayırmış oldum.

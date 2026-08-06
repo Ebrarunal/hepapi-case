@@ -4,18 +4,18 @@ replicaCount: 1
 # Container İmaj Ayarları
 image:
   repository: ghcr.io/ebrarunal/mvc-flask-pymongo-flask
-  tag: 48a9809
-  pullPolicy: Always
+  tag: dbfc309 #imajın sürümünü belirtir. hash ile eşleşen sürüm kullanılacak. (örn: dbfc309)
+  pullPolicy: Always #her seferinde uzak sunucudan çekmek için Always, sadece ilk seferde çekmek için IfNotPresent kullanılabilir.
 
 # Servis (Erişim) Ayarları
 service:
-  type: NodePort
-  port: 5000
+  type: NodePort #servis türünü belirtir
+  port: 5000 
   targetPort: 5000
-  nodePort: 30000
+  nodePort: 30000 #Bu dış dünyaya açılan porttur.
 
-# ConfigMap (Ortam Değişkenleri) Ayarları
-  config:
+# ConfigMap Ayarları->Bu Kubernetes objesi değildir. Sadece Helm'de oluşturduğun bir veri grubudur.Helm daha sonra bunu ConfigMap oluştururken kullanır.
+config:
   mongoHost: "mongodb"
   mongoPort: "27017"
   username: "flaskuser"
