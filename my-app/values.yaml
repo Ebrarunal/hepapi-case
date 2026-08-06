@@ -1,0 +1,22 @@
+# Uygulama Pod Sayısı
+replicaCount: 1
+
+# Container İmaj Ayarları
+image:
+  repository: ghcr.io/ebrarunal/mvc-flask-pymongo-flask
+  tag: 48a9809
+  pullPolicy: Always
+
+# Servis (Erişim) Ayarları
+service:
+  type: NodePort
+  port: 5000
+  targetPort: 5000
+  nodePort: 30000
+
+# ConfigMap (Ortam Değişkenleri) Ayarları
+  config:
+  mongoHost: "mongodb"
+  mongoPort: "27017"
+  username: "flaskuser"
+  dbName: "flaskdb"

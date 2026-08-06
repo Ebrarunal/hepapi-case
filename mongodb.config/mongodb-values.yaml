@@ -1,0 +1,22 @@
+# 1. GÜVENLİK VE KULLANICI AYARLARI
+auth:
+  enabled: true # MongoDB'nin kimlik doğrulama (Authentication) özelliğini aktif eder
+  rootPassword: "ProdRootSecurePassword123!" #Veritabanının en yetkili kullanıcısının (root veya admin) şifresidir. Tüm veritabanlarını silme, kullanıcı oluşturma gibi tam yetkiye sahiptir.
+  database: "flaskdb" #MongoDB ilk başladığında otomatik olarak oluşturulacak ana veritabanının adıdır. Flask uygulamanın verilerini bu veritabanı altına yazacaktır.
+  username: "flaskuser"
+  password: "ProdUserSecurePassword123!"
+
+# 2. MİMARİ VE DİSK ALANI (PVC)
+architecture: standalone #MongoDB'nin tek bir pod olarak çalışacağını belirtir. eğer "replicaSet" olarak ayarlanırsa, MongoDB birden fazla pod ile çalışacak ve veriler replikasyon ile çoğaltılacaktır. Bu, yüksek erişilebilirlik ve veri güvenliği sağlar.
+persistence:
+  enabled: true #PVC (Persistent Volume Claim) kullanarak MongoDB verilerini kalıcı hale getirir. Pod yeniden başlatıldığında veya silindiğinde veriler kaybolmaz.
+  size: 8Gi
+
+# 3. DONANIM SINIRLARI (Production Şartı)
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

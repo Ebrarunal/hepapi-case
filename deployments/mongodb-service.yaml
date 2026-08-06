@@ -5,7 +5,7 @@ metadata:
   labels:
     app: mongodb
 spec:
-  clusterIP: None
+  clusterIP: None # Servisi "Headless" yapan anahtar kelime
 
   selector:
     app: mongodb

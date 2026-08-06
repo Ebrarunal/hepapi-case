@@ -7,6 +7,23 @@ CORS(app)
 
 todo = todo.Todo()
 
+# Liveness Probe: Flask uygulaması kilitlendi mi? (Canlılık kontrolü)
+@app.route("/healthz", methods=['GET'])
+def healthz():
+    return jsonify({"status": "healthy"}), 200
+
+
+# Readiness Probe: Flask uygulaması ve MongoDB bağlantısı hazır mı? (Hazırlık kontrolü)
+@app.route("/readiness", methods=['GET'])
+def readiness():
+    try:
+        # Veritabanına test sorgusu atarak bağlantıyı doğruluyoruz
+        todo.find({})
+        return jsonify({"status": "ready", "database": "connected"}), 200
+    except Exception as e:
+        # Veritabanı yanıt vermiyorsa 503 dönerek Kubernetes'in trafiği kesmesini sağlıyoruz
+        return jsonify({"status": "not_ready", "error": str(e)}), 503
+
 
 # todo routes
 @app.route("/")
