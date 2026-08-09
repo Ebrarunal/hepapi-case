@@ -35,7 +35,8 @@ jobs:
         helm upgrade --install todo-api ./my-app \
           -n my-project \
           --create-namespace \
-          --set image.tag=${{ github.sha }}
+          --set image.tag=${{ github.sha }} \
+          --set image.pullPolicy=IfNotPresent
 
     - name: Verify Deployment
       run: |

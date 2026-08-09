@@ -5,7 +5,7 @@ replicaCount: 1
 image:
   repository: ghcr.io/ebrarunal/mvc-flask-pymongo-flask
   tag: dbfc309 #imajın sürümünü belirtir. hash ile eşleşen sürüm kullanılacak. (örn: dbfc309)
-  pullPolicy: Always #her seferinde uzak sunucudan çekmek için Always, sadece ilk seferde çekmek için IfNotPresent kullanılabilir.
+  pullPolicy: IfNotPresent # Minikube yerel imajını kullanabilmesi için IfNotPresent yapıldı
 
 # Servis (Erişim) Ayarları
 service:
