@@ -1,0 +1,6 @@
+{
+    "yaml.disableSchemaDetection": [
+        "file:///Users/ebrarunal/mvc-flask-pymongo/my-app/templates/configmap.yaml",
+        "file:///Users/ebrarunal/mvc-flask-pymongo/my-app/values.yaml"
+    ]
+}

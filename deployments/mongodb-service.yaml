@@ -2,11 +2,11 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mongodb
+  namespace: my-project
   labels:
     app: mongodb
 spec:
-  clusterIP: None
-
+  clusterIP: None # Servisi "Headless" yapan anahtar kelime.Benim mongodb servisimin cluster içindeki başka podlar tarafından erişilebilir olmasını sağlar.Şu an bir podum var ama ileride başka podlar da mongodb'ye doğrudan erişmek isteyebilir.
   selector:
     app: mongodb
 

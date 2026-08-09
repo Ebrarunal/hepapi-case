@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: flask-deployment
+  namespace: my-project
   labels:
     app: flask
 spec:
@@ -22,4 +23,4 @@ spec:
         - containerPort: 5000
         envFrom:
         - configMapRef:
-            name: flask-config
+            name: flask-config  #flask-config isimli ConfigMap'in içindeki tüm key-value çiftlerini Pod'un environment variable'ı olarak ekle.demektir

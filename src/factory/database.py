@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from pymongo import MongoClient
 from bson import ObjectId
@@ -7,8 +8,20 @@ from config import config
 
 class Database(object):
     def __init__(self):
-        self.client = MongoClient(config['db']['url'])  # configure db url
-        self.db = self.client[config['db']['name']]  # configure db name
+        # 1. ConfigMap ve Secret nesnelerinden gelen verileri okuyoruz
+        host = os.environ.get("MONGO_HOST", "mongodb")
+        port = os.environ.get("MONGO_PORT", "27017")
+        user = os.environ.get("MONGO_USER", "flaskuser")
+        password = os.environ.get("MONGO_PASSWORD", "")
+        db_name = os.environ.get("DB_NAME", "flaskdb")
+
+        # 2. Şifreli MongoDB bağlantı URI'sini oluşturuyoruz
+        mongo_uri = f"mongodb://{user}:{password}@{host}:{port}/{db_name}?authSource={db_name}"
+
+        # 3. Bağlantıyı başlatıyoruz
+        self.client = MongoClient(mongo_uri)
+        self.db = self.client[db_name]
+
 
     def insert(self, element, collection_name):
         element["created"] = datetime.now()

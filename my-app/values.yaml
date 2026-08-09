@@ -1,0 +1,33 @@
+# Uygulama Pod Sayısı
+replicaCount: 1
+
+# Container İmaj Ayarları
+image:
+  repository: ghcr.io/ebrarunal/mvc-flask-pymongo-flask
+  tag: dbfc309 #imajın sürümünü belirtir. hash ile eşleşen sürüm kullanılacak. (örn: dbfc309)
+  pullPolicy: Always #her seferinde uzak sunucudan çekmek için Always, sadece ilk seferde çekmek için IfNotPresent kullanılabilir.
+
+# Servis (Erişim) Ayarları
+service:
+  type: ClusterIP #servis türünü belirtir
+  port: 5000 
+  targetPort: 5000
+
+# ConfigMap Ayarları->Bu Kubernetes objesi değildir. Sadece Helm'de oluşturduğun bir veri grubudur.Helm daha sonra bunu ConfigMap oluştururken kullanır.
+config:
+  mongoHost: "my-mongodb"
+  mongoPort: "27017"
+  username: "flaskuser"
+  dbName: "flaskdb"
+
+# Ingress Ayarları
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: todo.local
+      paths:
+        - path: /
+          pathType: Prefix
