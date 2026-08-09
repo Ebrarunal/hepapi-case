@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: mongodb-statefulset
+  namespace: my-project
 spec:
   serviceName: mongodb
   replicas: 1
@@ -18,12 +19,12 @@ spec:
         image: mongo:latest
         ports:
         - containerPort: 27017
-        volumeMounts:
-          - name: mongodb-data
-            mountPath: /data/db
+        volumeMounts: #container'ın içine diski bağlıyoruz.
+          - name: mongodb-data #mongodb-data isimli diski kullan
+            mountPath: /data/db #diskin container'ın neresine bağlanacağını belirtir.
   volumeClaimTemplates:
     - metadata:
-        name: mongodb-data
+        name: mongodb-data #Her Pod için mongodb-data isminde bir PVC oluştur.
       spec:
         accessModes: [ "ReadWriteOnce" ]
         resources:
